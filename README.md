@@ -45,8 +45,8 @@ source venv/bin/activate  # Linux/Mac
 
 # Install
 pip install -e .
-# Or with dev dependencies
-pip install -e . -r requirements-dev.txt
+# Or with all dependencies (including dev/testing)
+pip install -r requirements.txt
 ```
 
 ### 2. Dataset Download
@@ -93,7 +93,7 @@ arxiv-classifier predict \
 ## Project Structure
 
 ```
-ArxisClassifier/
+ArxivClassifier/
 ├── configs/
 │   ├── default.yaml              # Base configuration
 │   ├── train.yaml                # Training overrides
@@ -101,10 +101,10 @@ ArxisClassifier/
 │       ├── pooled_head.yaml
 │       ├── meanpool_head.yaml
 │       ├── attention_head.yaml
-│       └── bilstm_head.yaml
+│       ├── bilstm_head.yaml
+│       └── example_full.yaml
 ├── data/
 │   ├── raw/                      # Raw arXiv metadata
-│   ├── interim/                  # Intermediate processing
 │   └── processed/                # Final train/val/test CSVs
 ├── docs/
 │   ├── architecture.md
@@ -130,14 +130,13 @@ ArxisClassifier/
 ├── outputs/
 │   ├── checkpoints/              # Model checkpoints
 │   ├── figures/                  # Generated plots
-│   ├── logs/                     # Training logs
-│   └── predictions/              # Batch results
+│   └── logs/                     # Training logs
+├── .env.example                  # Environment variables template
 ├── Dockerfile
 ├── docker-compose.yml
 ├── Makefile
 ├── pyproject.toml
-├── requirements.txt
-└── requirements-dev.txt
+└── requirements.txt
 ```
 
 ## Configuration

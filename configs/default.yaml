@@ -1,0 +1,54 @@
+data:
+  raw_path: "data/raw/arxiv-metadata-oai-snapshot.json"
+  processed_dir: "data/processed"
+  sample_size: 15000
+  min_abstract_length: 50
+  train_ratio: 0.70
+  val_ratio: 0.15
+  test_ratio: 0.15
+  max_seq_length: 512
+  num_workers: 4
+  seed: 42
+
+model:
+  backbone: "allenai/scibert_scivocab_uncased"
+  head_type: "pooled"  # pooled | meanpool | attention | bilstm
+  num_labels: 8
+  dropout: 0.1
+  hidden_dim: 768
+  bilstm_hidden: 256
+  bilstm_layers: 1
+  freeze_backbone_epochs: 1
+
+training:
+  epochs: 10
+  batch_size: 16
+  learning_rate: 2.0e-5
+  weight_decay: 0.01
+  warmup_ratio: 0.1
+  max_grad_norm: 1.0
+  grad_accumulation_steps: 1
+  mixed_precision: true
+  early_stopping_patience: 3
+  early_stopping_metric: "val_f1_micro"
+  checkpoint_dir: "outputs/checkpoints"
+  resume_from: null
+  use_wandb: false
+  wandb_project: "arxiv-classifier"
+  wandb_run_name: null
+
+evaluation:
+  threshold_optimization: true
+  threshold_metric: "f1"
+  error_analysis_top_k: 20
+
+visualization:
+  output_dir: "outputs/figures"
+  dpi: 150
+  format: "png"
+  tsne_perplexity: 30
+  tsne_n_samples: 2000
+
+logging:
+  level: "INFO"
+  log_file: "outputs/logs/training.log"

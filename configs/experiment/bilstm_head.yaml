@@ -1,0 +1,6 @@
+# Experiment: BiLSTM head over transformer embeddings
+model:
+  head_type: "bilstm"
+  dropout: 0.1
+  bilstm_hidden: 256
+  bilstm_layers: 1

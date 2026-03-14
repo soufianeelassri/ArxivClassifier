@@ -1,0 +1,60 @@
+services:
+  base:
+    build: .
+    image: arxiv-classifier:latest
+    volumes:
+      - ./data:/app/data
+      - ./outputs:/app/outputs
+      - ./configs:/app/configs
+    env_file:
+      - .env
+
+  preprocess:
+    extends:
+      service: base
+    command: preprocess --config configs/default.yaml
+
+  train:
+    extends:
+      service: base
+    command: train --config configs/default.yaml
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+
+  evaluate:
+    extends:
+      service: base
+    command: evaluate --model-dir outputs/checkpoints/best --split test
+
+  predict:
+    extends:
+      service: base
+    command: predict --model-dir outputs/checkpoints/best --text "${TEXT}"
+
+  visualize:
+    extends:
+      service: base
+    command: visualize --model-dir outputs/checkpoints/best
+
+  experiment:
+    extends:
+      service: base
+    command: run-experiment --config configs/default.yaml --skip-download
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+
+  test:
+    extends:
+      service: base
+    entrypoint: ["pytest"]
+    command: ["tests/", "-v", "-m", "not slow"]

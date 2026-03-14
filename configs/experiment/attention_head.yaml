@@ -1,0 +1,4 @@
+# Experiment: Attention pooling head
+model:
+  head_type: "attention"
+  dropout: 0.1

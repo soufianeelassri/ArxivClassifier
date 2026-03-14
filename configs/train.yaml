@@ -1,0 +1,5 @@
+# Training-specific overrides (merged on top of default.yaml)
+training:
+  epochs: 10
+  early_stopping_patience: 3
+  use_wandb: false

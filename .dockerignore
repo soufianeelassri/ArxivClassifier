@@ -1,0 +1,46 @@
+# Git
+.git
+.gitignore
+
+# Python
+__pycache__
+*.py[cod]
+*.egg-info
+dist
+build
+venv
+.venv
+
+# Data 
+data/raw
+data/interim
+data/processed
+
+# Outputs
+outputs
+
+# IDE
+.vscode
+.idea
+
+# Environment
+.env
+.env.local
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Docs and tests 
+docs
+tests
+*.md
+!README.md
+
+# Docker
+Dockerfile
+docker-compose.yml
+.dockerignore
+
+# W&B
+wandb

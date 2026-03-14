@@ -1,0 +1,38 @@
+# Example full experiment configuration
+# This config demonstrates all tunable parameters for a single experiment.
+# It is merged on top of configs/default.yaml.
+#
+# Usage:
+#   arxiv-classifier run-experiment --config configs/experiment/example_full.yaml --skip-download
+
+data:
+  sample_size: 15000
+  max_seq_length: 512
+  seed: 42
+
+model:
+  head_type: "attention"     # pooled | meanpool | attention | bilstm
+  dropout: 0.15
+  freeze_backbone_epochs: 1  # freeze backbone for the first epoch
+
+training:
+  epochs: 8
+  batch_size: 16
+  learning_rate: 3.0e-5
+  weight_decay: 0.01
+  warmup_ratio: 0.1
+  max_grad_norm: 1.0
+  grad_accumulation_steps: 1
+  mixed_precision: true
+  early_stopping_patience: 3
+  early_stopping_metric: "val_f1_micro"
+  use_wandb: false
+
+evaluation:
+  threshold_optimization: true
+  error_analysis_top_k: 25
+
+visualization:
+  dpi: 150
+  tsne_perplexity: 30
+  tsne_n_samples: 2000

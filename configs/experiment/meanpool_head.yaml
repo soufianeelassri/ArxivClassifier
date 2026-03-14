@@ -1,0 +1,4 @@
+# Experiment: Mean pooling head
+model:
+  head_type: "meanpool"
+  dropout: 0.1

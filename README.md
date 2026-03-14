@@ -87,7 +87,7 @@ arxiv-classifier predict \
 arxiv-classifier predict \
   --model-dir outputs/checkpoints/best \
   --input-csv data/test_abstracts.csv \
-  --output-csv outputs/predictions/results.csv
+  --output-csv outputs/results.csv
 ```
 
 ## Project Structure
@@ -268,4 +268,4 @@ See the `docs/` directory for detailed documentation:
 
 ## License
 
-MIT
+This project is licensed under the MIT License — see the [LICENSE](LICENSE) file for details.

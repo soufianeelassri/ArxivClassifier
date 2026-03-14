@@ -26,8 +26,8 @@ COPY Makefile .
 RUN pip install --no-cache-dir -e .
 
 # Create data and output directories
-RUN mkdir -p data/raw data/interim data/processed \
-    outputs/checkpoints outputs/figures outputs/logs outputs/predictions \
+RUN mkdir -p data/raw data/processed \
+    outputs/checkpoints outputs/figures outputs/logs \
     && chown -R appuser:appuser /app
 
 # Switch to non-root user

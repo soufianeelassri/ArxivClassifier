@@ -193,7 +193,7 @@ def evaluate(model_dir: str, split: str, config: str) -> None:
 @click.option("--model-dir", required=True, help="Path to saved model directory.")
 @click.option("--text", default=None, help="Abstract text to classify.")
 @click.option("--input-csv", default=None, help="CSV file for batch prediction.")
-@click.option("--output-csv", default="outputs/predictions/results.csv", help="Output CSV path.")
+@click.option("--output-csv", default="outputs/results.csv", help="Output CSV path.")
 def predict(model_dir: str, text: str | None, input_csv: str | None, output_csv: str) -> None:
     """Predict labels for a single abstract or batch from CSV."""
     setup_logging("INFO")

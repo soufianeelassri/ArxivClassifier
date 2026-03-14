@@ -4,7 +4,7 @@ install:
 	pip install -e .
 
 install-dev:
-	pip install -e ".[dev]" -r requirements-dev.txt
+	pip install -e . -r requirements.txt
 
 preprocess:
 	arxiv-classifier preprocess --config configs/default.yaml

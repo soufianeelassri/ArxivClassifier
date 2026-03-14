@@ -15,7 +15,6 @@ env/
 
 # Data 
 data/raw/
-data/interim/
 data/processed/
 
 # Model outputs & runtime artifacts

@@ -13,7 +13,6 @@ venv
 
 # Data 
 data/raw
-data/interim
 data/processed
 
 # Outputs

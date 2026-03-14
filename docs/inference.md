@@ -44,7 +44,7 @@ from src.inference.batch_predictor import BatchPredictor
 batch = BatchPredictor(predictor)
 df = batch.predict_csv(
     input_path="data/test_abstracts.csv",
-    output_path="outputs/predictions/results.csv",
+    output_path="outputs/results.csv",
     text_column="abstract",
     batch_size=32,
 )
@@ -82,7 +82,7 @@ Probabilities:
 arxiv-classifier predict \
   --model-dir outputs/checkpoints/best \
   --input-csv data/test_abstracts.csv \
-  --output-csv outputs/predictions/results.csv
+  --output-csv outputs/results.csv
 ```
 
 ## Threshold Handling
